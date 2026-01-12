@@ -1,0 +1,224 @@
+/* =========================================================
+   Sujal Panchal — Elegant Dual Theme (Light + Dark)
+   - Auto-detects system theme with prefers-color-scheme
+   - Optional manual toggle via data-theme="light" | "dark"
+   - Includes card/tile hover animations and button hover effects
+   ========================================================= */
+
+/* Base tokens (will be overridden by theme) */
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111827;      /* slate-900/800 */
+  --muted: #6b7280;     /* slate-500 */
+  --accent: #2563eb;    /* blue-600 */
+  --accent-600: #1e40af;/* blue-800 */
+  --outline: #e5e7eb;   /* gray-200 */
+  --shadow: 0 8px 24px rgba(31,41,55,0.08);
+}
+
+/* ================= LIGHT THEME ================= */
+:root[data-theme="light"],
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --text: #1f2937;     /* slate-800 */
+    --muted: #6b7280;    /* slate-500 */
+    --accent: #2563eb;   /* blue-600 */
+    --accent-600: #1e40af;/* blue-800 */
+    --outline: #e5e7eb;  /* gray-200 */
+    --shadow: 0 8px 24px rgba(31,41,55,0.08);
+  }
+}
+
+/* ================= DARK THEME ================== */
+:root[data-theme="dark"],
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;       /* slate-900 */
+    --panel: #0b1220;    /* deep panel */
+    --text: #e5e7eb;     /* gray-200 */
+    --muted: #9ca3af;    /* gray-400 */
+    --accent: #22c55e;   /* green-500 */
+    --accent-600: #16a34a;/* green-600 */
+    --outline: #1f2937;  /* slate-800 */
+    --shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+}
+
+/* ================= BASE LAYOUT ================= */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ================= HEADER / NAV ================= */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in oklab, var(--panel) 80%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--outline);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+
+.brand {
+  display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center;
+  border:2px solid var(--accent); color:var(--accent);
+  text-decoration:none; font-weight:700; border-radius:8px;
+}
+
+.nav a { color: var(--text); text-decoration: none; margin: 0 10px; font-weight: 500; }
+.nav a:hover { color: var(--accent); }
+
+/* ================= BUTTONS ===================== */
+.btn {
+  display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1),
+              box-shadow 180ms cubic-bezier(.2,.8,.2,1),
+              background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  will-change: transform, box-shadow;
+}
+.btn-primary { background: var(--accent); color:#fff; box-shadow: var(--shadow); }
+.btn-primary:hover {
+  background: var(--accent-600);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.12), 0 6px 10px rgba(0,0,0,0.08);
+}
+.btn-outline { border:1px solid var(--outline); color: var(--text); background: transparent; }
+.btn-outline:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--outline));
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.10);
+}
+
+/* Press feedback */
+.btn:active { transform: translateY(0); box-shadow: none; }
+
+/* Optional ripple sheen on buttons */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120px 120px at var(--x,50%) var(--y,50%), rgba(255,255,255,0.25), transparent 40%);
+  opacity: 0; transition: opacity 220ms ease;
+}
+.btn-primary:hover::after { opacity: 1; }
+
+/* ================= HERO ======================== */
+.hero { padding: 60px 0 30px; }
+.hero-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+.hero-title { font-size: 2.2rem; margin: 0 0 8px; }
+.hero-subtitle { color: var(--muted); margin: 0 0 16px; }
+.hero-summary { color: color-mix(in oklab, var(--text) 80%, var(--muted)); }
+.hero-actions { margin-top: 18px; display:flex; gap:12px; flex-wrap: wrap; }
+.hero-contact { margin-top: 10px; color: var(--muted); }
+.hero-contact a { color: var(--text); text-decoration: none; }
+.hero-contact a:hover { color: var(--accent); }
+
+/* ================= CARDS / LISTS =============== */
+.card {
+  background: var(--panel);
+  border:1px solid var(--outline);
+  border-radius:14px; padding:16px;
+  box-shadow: var(--shadow);
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1),
+              box-shadow 220ms cubic-bezier(.2,.8,.2,1),
+              border-color 220ms ease,
+              background 220ms ease;
+  will-change: transform, box-shadow;
+}
+.card h3 { margin-top:0; }
+
+/* Soft lift + glow on hover/focus */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12), 0 8px 12px rgba(0,0,0,0.08);
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--outline));
+}
+
+/* Sheen effect — optional */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(120deg, transparent 0%, color-mix(in oklab, #fff 25%, var(--panel)) 20%, transparent 40%);
+  transform: translateX(-100%) skewX(-12deg);
+  opacity: 0;
+  transition: transform 600ms cubic-bezier(.2,.8,.2,1), opacity 300ms ease;
+}
+.card:hover::after,
+.card:focus-within::after {
+  transform: translateX(100%) skewX(-12deg);
+  opacity: 0.35;
+}
+
+/* Tiles (if used as links) */
+.tile {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1),
+              box-shadow 220ms cubic-bezier(.2,.8,.2,1),
+              border-color 220ms ease,
+              background 220ms ease;
+  will-change: transform, box-shadow;
+}
+.tile:hover,
+.tile:focus {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12), 0 8px 12px rgba(0,0,0,0.08);
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--outline));
+}
+
+/* Accent on headings inside cards */
+.card:hover h3,
+.card:focus-within h3 { color: var(--accent); transition: color 180ms ease; }
+
+/* Optional: Staggered entrance animation for grid cards */
+.grid.two .card { opacity: 0; transform: translateY(10px); animation: riseIn 420ms cubic-bezier(.2,.8,.2,1) forwards; }
+.grid.two .card:nth-child(1) { animation-delay: 40ms; }
+.grid.two .card:nth-child(2) { animation-delay: 80ms; }
+.grid.two .card:nth-child(3) { animation-delay: 120ms; }
+.grid.two .card:nth-child(4) { animation-delay: 160ms; }
+@keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ================= SECTIONS ==================== */
+.section { padding: 10px 0; }
+.section-inner { padding: 30px 0 40px; }
+.section h1 { margin: 0 0 12px; font-size: 1.8rem; }
+
+.grid.two { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ================= FOOTER ====================== */
+.site-footer { border-top: 1px solid var(--outline); background: var(--panel); }
+.footer-inner { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+.social a { color: var(--muted); text-decoration:none; margin-left: 14px; }
+.social a:hover { color: var(--accent); }
+
+/* ================= RESPONSIVE ================== */
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .grid.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nav { display:none; } /* optional: hide navbar on very small screens */
+}
+
+/* ================= ACCESSIBILITY: REDUCED MOTION ================== */
+@media (prefers-reduced-motion: reduce) {
+  .card, .tile, .btn { transition: none; transform: none !important; box-shadow: none !important; }
+  .card::after, .tile::after { transition: none; opacity: 0 !important; transform: none !important; }
+}
